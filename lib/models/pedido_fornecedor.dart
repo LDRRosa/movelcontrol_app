@@ -1,4 +1,3 @@
-/// Pedido de compra feito a um fornecedor (PedidoFornecedorResponseDTO).
 class PedidoFornecedor {
   final int id;
   final String status;
@@ -19,8 +18,6 @@ class PedidoFornecedor {
     return PedidoFornecedor(
       id: (json['id'] as num).toInt(),
       status: json['status'] ?? '',
-      // Usa só a parte da data ("2026-11-18T00:00:00+00:00") para não
-      // deslocar o dia por causa do fuso.
       dataPedido: data is String && data.length >= 10
           ? DateTime.tryParse(data.substring(0, 10))
           : null,

@@ -1,4 +1,3 @@
-/// Item do estoque (entidade Item / tabela "estoque" na API).
 class Item {
   final int? id;
   final String nome;
@@ -23,14 +22,11 @@ class Item {
       descricao: json['descricao'] ?? '',
       unidadeMedida: json['unidadeMedida'] ?? '',
       precoUnitario: (json['precoUnitario'] as num?)?.toDouble() ?? 0,
-      // A API expõe este campo com underscore (getQuantidade_estoque).
       quantidadeEstoque: (json['quantidade_estoque'] as num?)?.toInt() ?? 0,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        // O PUT /item/atualizar/{id} copia o "id" do corpo para a entidade;
-        // sem ele a API criaria um registro novo em vez de atualizar.
         if (id != null) 'id': id,
         'nome': nome,
         'descricao': descricao,

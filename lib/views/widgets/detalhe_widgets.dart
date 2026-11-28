@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../models/endereco.dart';
 import '../../utils/formatadores.dart';
 
-/// Título de seção usado nas telas de detalhe e no painel.
 class SecaoTitulo extends StatelessWidget {
   final String titulo;
   final Widget? acao;
@@ -30,7 +29,6 @@ class SecaoTitulo extends StatelessWidget {
   }
 }
 
-/// Linha "ícone + rótulo + valor".
 class LinhaInfo extends StatelessWidget {
   final IconData icone;
   final String rotulo;
@@ -49,13 +47,12 @@ class LinhaInfo extends StatelessWidget {
       dense: true,
       leading: Icon(icone, color: tema.colorScheme.primary),
       title: Text(rotulo, style: tema.textTheme.bodySmall),
-      subtitle: Text(valor.isEmpty ? '—' : valor,
-          style: tema.textTheme.bodyLarge),
+      subtitle:
+          Text(valor.isEmpty ? '—' : valor, style: tema.textTheme.bodyLarge),
     );
   }
 }
 
-/// Bloco com o endereço formatado.
 class CartaoEndereco extends StatelessWidget {
   final Endereco? endereco;
 
@@ -83,7 +80,6 @@ class CartaoEndereco extends StatelessWidget {
   }
 }
 
-/// Pequeno indicador numérico (ex.: "3 orçamentos").
 class Indicador extends StatelessWidget {
   final String valor;
   final String rotulo;
@@ -109,8 +105,7 @@ class Indicador extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(rotulo,
-                  style: tema.textTheme.bodySmall,
-                  textAlign: TextAlign.center),
+                  style: tema.textTheme.bodySmall, textAlign: TextAlign.center),
             ],
           ),
         ),

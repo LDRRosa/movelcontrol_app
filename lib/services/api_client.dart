@@ -5,7 +5,6 @@ import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
 
-/// Erro amigável vindo da API (ou da falta de conexão com ela).
 class ApiException implements Exception {
   final String mensagem;
   final int? statusCode;
@@ -16,13 +15,9 @@ class ApiException implements Exception {
   String toString() => mensagem;
 }
 
-/// Cliente HTTP base: monta a URL, envia JSON, decodifica a resposta
-/// e converte erros HTTP em [ApiException]. Não guarda estado.
 class ApiClient {
   final http.Client _http;
 
-  /// URL fixa para este cliente (ex.: testar uma URL antes de salvá-la).
-  /// Sem ela, usa ApiConfig.baseUrl no momento de cada requisição.
   final String? _urlFixa;
 
   ApiClient({http.Client? httpClient, String? baseUrl})
@@ -63,7 +58,6 @@ class ApiClient {
           '$_base. Verifique se o servidor está rodando.');
     }
 
-    // bodyBytes + utf8 garante acentuação correta.
     final corpo = utf8.decode(response.bodyBytes);
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
@@ -77,8 +71,6 @@ class ApiClient {
     );
   }
 
-  /// A API devolve ErrorResponseDTO ({status, error, message}) na maioria dos
-  /// erros, mas em alguns casos devolve só um texto simples.
   String _mensagemDeErro(String corpo, int status) {
     try {
       final json = jsonDecode(corpo);

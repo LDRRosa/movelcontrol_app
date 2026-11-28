@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Tela exibida para rotas desconhecidas ou registros que não existem mais.
 class NaoEncontradoPage extends StatelessWidget {
   const NaoEncontradoPage({super.key});
 

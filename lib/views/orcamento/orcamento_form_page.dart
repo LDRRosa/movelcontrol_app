@@ -11,9 +11,6 @@ import '../../viewmodels/orcamento_viewmodel.dart';
 import '../widgets/dialogos.dart';
 import 'seletores.dart';
 
-/// Formulário de criação/edição de orçamento.
-/// O rascunho vive no OrcamentoFormViewModel (criado na rota) e a gravação
-/// é feita pelo OrcamentoViewModel (global).
 class OrcamentoFormPage extends StatefulWidget {
   const OrcamentoFormPage({super.key});
 
@@ -27,8 +24,6 @@ class _OrcamentoFormPageState extends State<OrcamentoFormPage> {
   @override
   void initState() {
     super.initState();
-    // Carrega clientes e itens caso as abas ainda não tenham sido abertas
-    // (o estoque é usado para avisar quando a quantidade passa do disponível).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final itens = context.read<ItemViewModel>();
       final clientes = context.read<ClienteViewModel>();
@@ -38,7 +33,6 @@ class _OrcamentoFormPageState extends State<OrcamentoFormPage> {
     });
   }
 
-  /// Se o app foi fechado no meio de um orçamento novo, continua dele.
   Future<void> _restaurarRascunho() async {
     final vm = context.read<OrcamentoFormViewModel>();
     final restaurou = await vm.restaurarRascunho();
@@ -93,14 +87,14 @@ class _OrcamentoFormPageState extends State<OrcamentoFormPage> {
         ],
       ),
     );
-    // O controller não é descartado aqui: a animação de fechamento do diálogo
-    // ainda usa o TextField por alguns milissegundos.
     if (valor == null || !mounted) return;
     if (valor < 1) {
       mostrarMensagem(context, 'A quantidade mínima é 1.', erro: true);
       return;
     }
-    context.read<OrcamentoFormViewModel>().alterarQuantidade(linha.itemId, valor);
+    context
+        .read<OrcamentoFormViewModel>()
+        .alterarQuantidade(linha.itemId, valor);
   }
 
   Future<void> _salvar() async {
@@ -110,7 +104,6 @@ class _OrcamentoFormPageState extends State<OrcamentoFormPage> {
         await context.read<OrcamentoViewModel>().salvar(form.montarOrcamento());
     if (!mounted) return;
     if (erro != null) {
-      // O rascunho continua salvo: nada é perdido se a API estiver fora.
       mostrarMensagem(context, erro, erro: true);
       return;
     }
@@ -137,7 +130,6 @@ class _OrcamentoFormPageState extends State<OrcamentoFormPage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
-            // ---------- Cliente ----------
             FormField<int>(
               initialValue: vm.clienteId,
               validator: (_) => vm.validarCliente(),
@@ -162,8 +154,6 @@ class _OrcamentoFormPageState extends State<OrcamentoFormPage> {
               ),
             ),
             const SizedBox(height: 20),
-
-            // ---------- Status ----------
             Text('Status', style: tema.textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
@@ -179,8 +169,6 @@ class _OrcamentoFormPageState extends State<OrcamentoFormPage> {
               ],
             ),
             const SizedBox(height: 20),
-
-            // ---------- Itens ----------
             FormField<int>(
               initialValue: vm.linhas.length,
               validator: (_) => vm.validarItens(),
@@ -380,7 +368,6 @@ class _LinhaItem extends StatelessWidget {
   }
 }
 
-/// Rodapé fixo com o total em tempo real e o botão de salvar.
 class _BarraTotal extends StatelessWidget {
   final double total;
   final int quantidade;

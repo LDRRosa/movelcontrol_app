@@ -8,12 +8,6 @@ import 'cadastros_page.dart';
 import 'dashboard/dashboard_page.dart';
 import 'orcamento/orcamento_list_view.dart';
 
-/// Estrutura principal: NavigationBar inferior com Início, Orçamentos e
-/// Cadastros. O destino atual fica no NavegacaoViewModel, então qualquer
-/// tela (ex.: um card do painel) pode trocar de destino.
-///
-/// O IndexedStack mantém as três telas montadas: ao voltar para uma aba, a
-/// rolagem e os filtros continuam onde estavam.
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -42,7 +36,6 @@ class HomePage extends StatelessWidget {
             label: 'Início',
           ),
           NavigationDestination(
-            // Selo com a quantidade de orçamentos em aberto.
             icon: Badge(
               isLabelVisible: emAberto > 0,
               label: Text('$emAberto'),

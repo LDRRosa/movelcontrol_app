@@ -15,7 +15,6 @@ enum OrdemNome {
   const OrdemNome(this.rotulo);
 }
 
-/// Estado e comandos da aba de Clientes (pessoa física).
 class ClienteViewModel extends ChangeNotifier with ListaOffline {
   final ClienteService _service;
   final RepositorioComCache<Cliente> _repositorio;
@@ -42,7 +41,6 @@ class ClienteViewModel extends ChangeNotifier with ListaOffline {
   bool get vazio => _clientes.isEmpty;
   OrdemNome get ordem => _ordem;
 
-  /// Todos os clientes visíveis, ignorando a busca (usado em orçamentos).
   List<Cliente> get todos =>
       List.unmodifiable(_clientes.where((c) => !estaOculto(c.id)));
 
@@ -92,8 +90,6 @@ class ClienteViewModel extends ChangeNotifier with ListaOffline {
     }
   }
 
-  /// A resposta de criar/atualizar não traz o id do cliente, por isso a lista
-  /// é recarregada da API depois de salvar.
   Future<String?> salvar(Cliente cliente) async {
     _salvando = true;
     notifyListeners();

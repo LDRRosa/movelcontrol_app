@@ -13,7 +13,6 @@ import '../orcamento/orcamento_tile.dart';
 import '../widgets/detalhe_widgets.dart';
 import '../widgets/lista_com_estado.dart' show AvisoOffline;
 
-/// Destino "Início": indicadores do negócio, alertas e atalhos.
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
 
@@ -29,7 +28,9 @@ class DashboardPage extends StatelessWidget {
   }
 
   void _verOrcamentosEmAberto(BuildContext context) {
-    context.read<OrcamentoViewModel>().filtrarStatus(StatusOrcamento.emAndamento);
+    context
+        .read<OrcamentoViewModel>()
+        .filtrarStatus(StatusOrcamento.emAndamento);
     context.read<NavegacaoViewModel>().irPara(Destino.orcamentos);
   }
 
@@ -136,7 +137,6 @@ class DashboardPage extends StatelessWidget {
                 style: tema.textTheme.bodyMedium,
               ),
             ),
-
             const SecaoTitulo('Atalhos'),
             Wrap(
               spacing: 8,
@@ -161,7 +161,6 @@ class DashboardPage extends StatelessWidget {
                 ),
               ],
             ),
-
             if (painel.itensEstoqueBaixo.isNotEmpty) ...[
               SecaoTitulo(
                 'Estoque baixo',
@@ -193,7 +192,6 @@ class DashboardPage extends StatelessWidget {
                 ),
               ),
             ],
-
             SecaoTitulo(
               'Orçamentos recentes',
               acao: TextButton(
@@ -213,7 +211,8 @@ class DashboardPage extends StatelessWidget {
                 ),
               )
             else
-              for (final o in painel.orcamentosRecentes) OrcamentoTile(orcamento: o),
+              for (final o in painel.orcamentosRecentes)
+                OrcamentoTile(orcamento: o),
           ],
         ),
       ),

@@ -9,9 +9,6 @@ import '../widgets/dialogos.dart';
 import '../widgets/lista_com_estado.dart';
 import 'status_orcamento_chip.dart';
 
-/// Destino "Orçamentos": lista, filtra por status e abre detalhe/cadastro.
-/// (O rascunho do formulário, OrcamentoFormViewModel, é criado na rota em
-/// rotas.dart: cada formulário aberto tem o seu, descartado ao fechar.)
 class OrcamentoListView extends StatelessWidget {
   const OrcamentoListView({super.key});
 
@@ -65,7 +62,8 @@ class OrcamentoListView extends StatelessWidget {
                 ),
                 child: _OrcamentoCard(
                   orcamento: o,
-                  onTap: () => Navigator.pushNamed(context, Rotas.orcamento(o.id!)),
+                  onTap: () =>
+                      Navigator.pushNamed(context, Rotas.orcamento(o.id!)),
                   onExcluir: () => _excluir(context, o),
                 ),
               );
@@ -83,7 +81,6 @@ class OrcamentoListView extends StatelessWidget {
   }
 }
 
-/// Chips de status + resumo (quantidade e soma dos orçamentos filtrados).
 class _Filtros extends StatelessWidget {
   final OrcamentoViewModel vm;
   final int quantidadeVisivel;
@@ -109,7 +106,8 @@ class _Filtros extends StatelessWidget {
               for (final status in StatusOrcamento.values) ...[
                 const SizedBox(width: 8),
                 ChoiceChip(
-                  label: Text('${status.rotulo} (${vm.contarPorStatus(status)})'),
+                  label:
+                      Text('${status.rotulo} (${vm.contarPorStatus(status)})'),
                   selected: vm.statusFiltro == status,
                   onSelected: (_) => vm.filtrarStatus(status),
                 ),
@@ -170,7 +168,10 @@ class _OrcamentoCard extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    Text(o.clienteNome.isEmpty ? 'Cliente não informado' : o.clienteNome,
+                    Text(
+                        o.clienteNome.isEmpty
+                            ? 'Cliente não informado'
+                            : o.clienteNome,
                         style: tema.textTheme.titleMedium),
                     Text(
                       '${Formatadores.data(o.dataCriacao)} • '

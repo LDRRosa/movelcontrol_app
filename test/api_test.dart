@@ -20,7 +20,10 @@ void main() {
         'nome': 'Ana',
         'links': [
           {'rel': 'busca por Id', 'href': 'http://localhost:8080/pf/7'},
-          {'rel': 'busca por Nome', 'href': 'http://localhost:8080/pf/nome/Ana'},
+          {
+            'rel': 'busca por Nome',
+            'href': 'http://localhost:8080/pf/nome/Ana'
+          },
         ],
       }),
       7,
@@ -51,7 +54,8 @@ void main() {
   test('ApiClient usa a mensagem do ErrorResponseDTO', () async {
     final api = ApiClient(
       httpClient: MockClient((_) async => http.Response(
-          jsonEncode({'status': 409, 'message': 'CNPJ já cadastrado'}), 409, headers: _json)),
+          jsonEncode({'status': 409, 'message': 'CNPJ já cadastrado'}), 409,
+          headers: _json)),
     );
     expect(
       () => api.get('/fornecedor/buscartudo'),
@@ -75,13 +79,17 @@ void main() {
                 'quantidade_estoque': 10,
               }
             ]),
-            200, headers: _json);
+            200,
+            headers: _json);
       }
       final corpo = jsonDecode(request.body) as Map<String, dynamic>;
-      return http.Response(jsonEncode({...corpo, 'id': 2}), 200, headers: _json);
+      return http.Response(jsonEncode({...corpo, 'id': 2}), 200,
+          headers: _json);
     });
 
-    final vm = ItemViewModel(cache: MemoriaCacheLocal(), service: ItemService(api: ApiClient(httpClient: mock)));
+    final vm = ItemViewModel(
+        cache: MemoriaCacheLocal(),
+        service: ItemService(api: ApiClient(httpClient: mock)));
 
     await vm.carregar();
     expect(vm.itens.single.quantidadeEstoque, 10);

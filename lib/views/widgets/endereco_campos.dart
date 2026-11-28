@@ -4,11 +4,6 @@ import '../../utils/mascaras.dart';
 import '../../utils/validadores.dart';
 import '../../viewmodels/endereco_form_viewmodel.dart';
 
-/// Campos de endereço com máscara de CEP, busca automática no ViaCEP e
-/// validação (limites conforme a tabela "endereco" da API).
-///
-/// Usa ListenableBuilder (Aula 10) para reagir ao EnderecoFormViewModel
-/// enquanto o CEP é consultado.
 class EnderecoCampos extends StatelessWidget {
   final EnderecoFormViewModel endereco;
 

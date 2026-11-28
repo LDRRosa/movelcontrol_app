@@ -7,7 +7,6 @@ import '../../utils/formatadores.dart';
 import '../../viewmodels/cliente_viewmodel.dart';
 import '../../viewmodels/item_viewmodel.dart';
 
-/// Abre uma lista pesquisável de clientes e devolve o escolhido.
 Future<Cliente?> selecionarCliente(BuildContext context) {
   return showModalBottomSheet<Cliente>(
     context: context,
@@ -22,7 +21,6 @@ Future<Cliente?> selecionarCliente(BuildContext context) {
       },
       lerLista: (ctx) {
         final vm = ctx.watch<ClienteViewModel>();
-        // Sem id não dá para vincular ao orçamento.
         return (vm.todos.where((c) => c.id != null).toList(), vm.carregando);
       },
       combina: (c, termo) =>
@@ -38,7 +36,6 @@ Future<Cliente?> selecionarCliente(BuildContext context) {
   );
 }
 
-/// Abre uma lista pesquisável de itens do estoque e devolve o escolhido.
 Future<Item?> selecionarItem(BuildContext context) {
   return showModalBottomSheet<Item>(
     context: context,
@@ -61,7 +58,8 @@ Future<Item?> selecionarItem(BuildContext context) {
       construirItem: (ctx, i) => ListTile(
         leading: const CircleAvatar(child: Icon(Icons.inventory_2_outlined)),
         title: Text(i.nome),
-        subtitle: Text('${i.descricao}\nEstoque: ${i.quantidadeEstoque} ${i.unidadeMedida}'),
+        subtitle: Text(
+            '${i.descricao}\nEstoque: ${i.quantidadeEstoque} ${i.unidadeMedida}'),
         isThreeLine: true,
         trailing: Text(Formatadores.moeda(i.precoUnitario),
             style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -71,7 +69,6 @@ Future<Item?> selecionarItem(BuildContext context) {
   );
 }
 
-/// Bottom sheet genérico: busca local + lista + retorno do item tocado.
 class _ListaSelecao<T> extends StatefulWidget {
   final String titulo;
   final String dicaBusca;
@@ -101,7 +98,6 @@ class _ListaSelecaoState<T> extends State<_ListaSelecao<T>> {
   @override
   void initState() {
     super.initState();
-    // Garante os dados mesmo que a aba correspondente nunca tenha sido aberta.
     WidgetsBinding.instance.addPostFrameCallback((_) => widget.carregar());
   }
 

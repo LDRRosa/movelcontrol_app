@@ -5,12 +5,9 @@ import '../../rotas.dart';
 import '../../utils/formatadores.dart';
 import 'status_orcamento_chip.dart';
 
-/// Resumo compacto de um orçamento (painel e histórico do cliente).
-/// Tocar abre a tela de detalhe.
 class OrcamentoTile extends StatelessWidget {
   final Orcamento orcamento;
 
-  /// Mostra o nome do cliente (desnecessário no histórico do próprio cliente).
   final bool mostrarCliente;
 
   const OrcamentoTile(

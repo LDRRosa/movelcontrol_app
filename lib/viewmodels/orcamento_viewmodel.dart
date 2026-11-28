@@ -18,7 +18,6 @@ enum OrdemOrcamento {
   const OrdemOrcamento(this.rotulo);
 }
 
-/// Estado e comandos da aba de Orçamentos (listagem, filtros e persistência).
 class OrcamentoViewModel extends ChangeNotifier with ListaOffline {
   final OrcamentoService _service;
   final RepositorioComCache<Orcamento> _repositorio;
@@ -47,7 +46,6 @@ class OrcamentoViewModel extends ChangeNotifier with ListaOffline {
   StatusOrcamento? get statusFiltro => _statusFiltro;
   OrdemOrcamento get ordem => _ordem;
 
-  /// Todos os orçamentos visíveis, sem filtros (usado pelo painel).
   List<Orcamento> get todos =>
       List.unmodifiable(_orcamentos.where((o) => !estaOculto(o.id)));
 
@@ -58,16 +56,13 @@ class OrcamentoViewModel extends ChangeNotifier with ListaOffline {
     return null;
   }
 
-  /// Histórico de orçamentos de um cliente, mais recentes primeiro.
-  List<Orcamento> doCliente(int clienteId) => List.unmodifiable(
-      todos.where((o) => o.clienteId == clienteId).toList()
+  List<Orcamento> doCliente(int clienteId) =>
+      List.unmodifiable(todos.where((o) => o.clienteId == clienteId).toList()
         ..sort((a, b) => (b.id ?? 0).compareTo(a.id ?? 0)));
 
-  /// Atalho usado na tela de detalhe para aprovar/recusar/cancelar.
   Future<String?> alterarStatus(Orcamento orcamento, StatusOrcamento status) =>
       salvar(orcamento.comStatus(status.valor));
 
-  /// Lista filtrada por status e por cliente, na ordem escolhida.
   List<Orcamento> get orcamentos {
     final termo = _busca.toLowerCase();
     final filtrados = todos.where((o) {
@@ -82,19 +77,19 @@ class OrcamentoViewModel extends ChangeNotifier with ListaOffline {
     filtrados.sort(switch (_ordem) {
       OrdemOrcamento.maisRecentes => (a, b) => (b.id ?? 0).compareTo(a.id ?? 0),
       OrdemOrcamento.maisAntigos => (a, b) => (a.id ?? 0).compareTo(b.id ?? 0),
-      OrdemOrcamento.maiorValor => (a, b) => b.valorTotal.compareTo(a.valorTotal),
-      OrdemOrcamento.menorValor => (a, b) => a.valorTotal.compareTo(b.valorTotal),
+      OrdemOrcamento.maiorValor => (a, b) =>
+          b.valorTotal.compareTo(a.valorTotal),
+      OrdemOrcamento.menorValor => (a, b) =>
+          a.valorTotal.compareTo(b.valorTotal),
       OrdemOrcamento.cliente => (a, b) =>
           a.clienteNome.toLowerCase().compareTo(b.clienteNome.toLowerCase()),
     });
     return List.unmodifiable(filtrados);
   }
 
-  /// Soma dos orçamentos visíveis com o filtro atual.
   double get totalFiltrado =>
       orcamentos.fold(0, (soma, o) => soma + o.valorTotal);
 
-  /// Quantidade de orçamentos por status (para os chips de filtro).
   int contarPorStatus(StatusOrcamento status) =>
       todos.where((o) => o.status == status.valor).length;
 

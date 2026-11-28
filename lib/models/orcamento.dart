@@ -1,5 +1,3 @@
-/// Status de orçamento usados pelo app. A API guarda o status como texto livre
-/// (VARCHAR 50), então valores desconhecidos também são exibidos.
 enum StatusOrcamento {
   emAndamento('EM_ANDAMENTO', 'Em andamento'),
   aprovado('APROVADO', 'Aprovado'),
@@ -17,12 +15,10 @@ enum StatusOrcamento {
     return null;
   }
 
-  /// Rótulo amigável para qualquer texto vindo da API.
   static String rotuloDe(String valor) =>
       deValor(valor)?.rotulo ?? valor.replaceAll('_', ' ');
 }
 
-/// Linha de um orçamento: um item do estoque e a quantidade orçada.
 class ItemOrcamento {
   final int itemId;
   final String nome;
@@ -57,7 +53,6 @@ class ItemOrcamento {
   Map<String, dynamic> toJson() => {'itemId': itemId, 'quantity': quantidade};
 }
 
-/// Orçamento (OrcamentoRequestDTO/ResponseDTO, rota /orcamentos).
 class Orcamento {
   final int? id;
   final DateTime? dataCriacao;
@@ -66,7 +61,6 @@ class Orcamento {
   final String clienteNome;
   final List<ItemOrcamento> itens;
 
-  /// Total informado pela API; se ausente, é calculado pelos itens.
   final double? _valorTotalApi;
 
   const Orcamento({
@@ -120,8 +114,6 @@ class Orcamento {
         'itens': itens.map((i) => i.toJson()).toList(),
       };
 
-  /// Formato salvo no cache offline: o mesmo da resposta da API,
-  /// para ser lido de volta por fromJson.
   Map<String, dynamic> toCacheJson() => {
         'id': id,
         'dataCriacao': dataCriacao == null ? null : _formatarData(dataCriacao!),
@@ -139,8 +131,6 @@ class Orcamento {
         ],
       };
 
-  /// A API devolve "2026-11-18" na listagem e "2026-11-18T20:31:19+00:00"
-  /// ao criar. Usamos só a parte da data para não deslocar o dia pelo fuso.
   static DateTime? _lerData(dynamic valor) {
     if (valor is! String || valor.length < 10) return null;
     return DateTime.tryParse(valor.substring(0, 10));

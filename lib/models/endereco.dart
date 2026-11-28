@@ -1,4 +1,3 @@
-/// Endereço usado por Fornecedor e Cliente (EnderecoRequestDTO/ResponseDTO).
 class Endereco {
   final String rua;
   final String numero;
@@ -32,7 +31,6 @@ class Endereco {
         'cep': cep,
       };
 
-  /// Texto curto para exibir em listas.
   String get resumo {
     final partes = [
       if (rua.isNotEmpty) '$rua, $numero',

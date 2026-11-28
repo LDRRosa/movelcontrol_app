@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Pede confirmação antes de excluir. Retorna true se o usuário confirmar.
 Future<bool> confirmarExclusao(BuildContext context, String descricao) async {
   final resposta = await showDialog<bool>(
     context: context,
@@ -22,14 +21,6 @@ Future<bool> confirmarExclusao(BuildContext context, String descricao) async {
   return resposta ?? false;
 }
 
-/// Fluxo de "excluir com desfazer" usado ao arrastar um card:
-/// 1. [ocultar] tira o registro da lista na hora;
-/// 2. aparece a mensagem com o botão Desfazer por alguns segundos;
-/// 3. se o usuário desfizer, [reexibir] devolve o registro à lista;
-///    senão, [excluir] apaga na API (e, se a API recusar, o registro volta).
-///
-/// Não depende do fechamento do SnackBar (que pode não fechar sozinho
-/// quando tem ação, por acessibilidade): o prazo é controlado aqui.
 Future<void> excluirComDesfazer({
   required BuildContext context,
   required String descricao,
@@ -64,12 +55,11 @@ Future<void> excluirComDesfazer({
   final erro = await excluir();
   if (erro != null) {
     reexibir();
-    messenger.showSnackBar(
-        SnackBar(content: Text(erro), backgroundColor: corErro));
+    messenger
+        .showSnackBar(SnackBar(content: Text(erro), backgroundColor: corErro));
   }
 }
 
-/// Fundo vermelho exibido enquanto o card é arrastado para excluir.
 class FundoExcluir extends StatelessWidget {
   const FundoExcluir({super.key});
 

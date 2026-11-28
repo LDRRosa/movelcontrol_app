@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../models/orcamento.dart';
 
-/// Etiqueta colorida com o status do orçamento.
 class StatusOrcamentoChip extends StatelessWidget {
   final String status;
 
@@ -28,15 +27,13 @@ class StatusOrcamentoChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        // Cor translúcida: funciona no tema claro e no escuro.
         color: cor.withAlpha(40),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: cor),
       ),
       child: Text(
         StatusOrcamento.rotuloDe(status),
-        style: TextStyle(
-            color: cor, fontSize: 12, fontWeight: FontWeight.w600),
+        style: TextStyle(color: cor, fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );
   }

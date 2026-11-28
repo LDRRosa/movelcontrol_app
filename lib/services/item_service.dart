@@ -1,7 +1,6 @@
 import '../models/item.dart';
 import 'api_client.dart';
 
-/// Encapsula os endpoints /item da API.
 class ItemService {
   final ApiClient _api;
 
@@ -10,10 +9,7 @@ class ItemService {
   Future<List<Item>> listar() async {
     final dados = await _api.get('/item/todos');
     if (dados is! List) return [];
-    return dados
-        .whereType<Map<String, dynamic>>()
-        .map(Item.fromJson)
-        .toList();
+    return dados.whereType<Map<String, dynamic>>().map(Item.fromJson).toList();
   }
 
   Future<Item> criar(Item item) async {

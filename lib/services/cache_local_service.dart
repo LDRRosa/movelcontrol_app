@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
-/// Um registro salvo no cache: o JSON da lista e quando foi atualizado.
 class RegistroCache {
   final String json;
   final DateTime atualizadoEm;
@@ -10,24 +9,16 @@ class RegistroCache {
   const RegistroCache(this.json, this.atualizadoEm);
 }
 
-/// Contrato do cache local. Há duas implementações:
-/// - [SqfliteCacheLocal]: SQLite no dispositivo (Android, iOS, desktop);
-/// - [MemoriaCacheLocal]: em memória (web e testes).
 abstract class CacheLocal {
   Future<void> salvar(String chave, String json);
   Future<RegistroCache?> ler(String chave);
   Future<int> quantidadeDeRegistros();
   Future<void> limpar();
 
-  /// Implementação adequada à plataforma atual.
   static CacheLocal padrao() =>
       kIsWeb ? MemoriaCacheLocal() : SqfliteCacheLocal.instancia;
 }
 
-/// Cache em SQLite (padrão singleton, como o DatabaseService da Aula 13).
-///
-/// Tabela única: cada lista do app (itens, clientes...) é uma linha, com o
-/// JSON da última resposta da API e a data em que foi salva.
 class SqfliteCacheLocal implements CacheLocal {
   static final SqfliteCacheLocal instancia = SqfliteCacheLocal._();
   SqfliteCacheLocal._();
@@ -60,7 +51,6 @@ class SqfliteCacheLocal implements CacheLocal {
         'json': json,
         'atualizado_em': DateTime.now().millisecondsSinceEpoch,
       },
-      // Substitui o registro anterior da mesma lista.
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
@@ -93,7 +83,6 @@ class SqfliteCacheLocal implements CacheLocal {
   }
 }
 
-/// Cache em memória: usado na web (sem SQLite) e nos testes.
 class MemoriaCacheLocal implements CacheLocal {
   final Map<String, RegistroCache> _dados = {};
 

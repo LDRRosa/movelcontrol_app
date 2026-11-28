@@ -10,7 +10,6 @@ import '../widgets/endereco_campos.dart';
 import '../../utils/mascaras.dart';
 import '../../viewmodels/endereco_form_viewmodel.dart';
 
-/// Formulário de cadastro e edição de cliente (pessoa física).
 class ClienteFormPage extends StatefulWidget {
   final Cliente? cliente;
 

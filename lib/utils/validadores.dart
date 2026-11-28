@@ -1,8 +1,5 @@
 import 'formatadores.dart';
 
-/// Validadores reutilizáveis para TextFormField (propriedade validator).
-/// Retornam null quando o valor é válido ou a mensagem de erro.
-/// Os limites de tamanho seguem as colunas do banco da API MovelControl.
 class Validadores {
   static String? obrigatorio(String? valor,
       {String campo = 'Campo', int? max}) {
@@ -76,7 +73,6 @@ class Validadores {
     return null;
   }
 
-  /// Confere os dígitos verificadores do CPF (mesma regra do @CPF da API).
   static bool cpfValido(String digitos) {
     if (digitos.length != 11) return false;
     if (RegExp(r'^(\d)\1{10}$').hasMatch(digitos)) return false;
@@ -94,7 +90,6 @@ class Validadores {
     return calcular(9) == n[9] && calcular(10) == n[10];
   }
 
-  /// Confere os dígitos verificadores do CNPJ (mesma regra do @CNPJ da API).
   static bool cnpjValido(String digitos) {
     if (digitos.length != 14) return false;
     if (RegExp(r'^(\d)\1{13}$').hasMatch(digitos)) return false;

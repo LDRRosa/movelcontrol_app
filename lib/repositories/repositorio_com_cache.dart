@@ -3,7 +3,6 @@ import 'dart:convert';
 import '../services/api_client.dart';
 import '../services/cache_local_service.dart';
 
-/// Resultado de uma carga: os dados e de onde eles vieram.
 class ResultadoLista<T> {
   final List<T> dados;
   final bool doCache;
@@ -12,14 +11,6 @@ class ResultadoLista<T> {
   const ResultadoLista(this.dados, {required this.doCache, this.atualizadoEm});
 }
 
-/// Repositório que combina a API (fonte principal) com o cache local
-/// (Padrão Repositório da Aula 13), usando a estratégia "rede primeiro":
-///
-/// 1. tenta buscar na API e, se der certo, salva a lista no cache;
-/// 2. se não houver conexão, devolve a última lista salva (modo offline).
-///
-/// Erros respondidos pelo servidor (400, 404, 500...) não são mascarados pelo
-/// cache: só a falta de conexão aciona o modo offline.
 class RepositorioComCache<T> {
   final String chave;
   final CacheLocal _cache;
@@ -40,11 +31,12 @@ class RepositorioComCache<T> {
     try {
       final dados = await buscarNaApi();
       await _salvar(dados);
-      return ResultadoLista(dados, doCache: false, atualizadoEm: DateTime.now());
+      return ResultadoLista(dados,
+          doCache: false, atualizadoEm: DateTime.now());
     } on ApiException catch (e) {
-      if (e.statusCode != null) rethrow; // o servidor respondeu com erro
+      if (e.statusCode != null) rethrow;
       final salvo = await _ler();
-      if (salvo == null) rethrow; // offline e sem nada salvo
+      if (salvo == null) rethrow;
       return salvo;
     }
   }
@@ -52,9 +44,7 @@ class RepositorioComCache<T> {
   Future<void> _salvar(List<T> dados) async {
     try {
       await _cache.salvar(chave, jsonEncode(dados.map(_paraJson).toList()));
-    } catch (_) {
-      // Falha no cache não pode impedir o uso do app com a API.
-    }
+    } catch (_) {}
   }
 
   Future<ResultadoLista<T>?> _ler() async {

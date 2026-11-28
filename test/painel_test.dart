@@ -18,7 +18,6 @@ import 'package:movelcontrol_app/viewmodels/item_viewmodel.dart';
 import 'package:movelcontrol_app/viewmodels/navegacao_viewmodel.dart';
 import 'package:movelcontrol_app/viewmodels/orcamento_viewmodel.dart';
 
-/// Simula a API respondendo um JSON fixo por caminho.
 ApiClient _apiFalsa(Map<String, Object> respostas) => ApiClient(
       httpClient: MockClient((req) async {
         final corpo = respostas[req.url.path];
@@ -37,7 +36,8 @@ Map<String, Object> _item(int id, String nome, double preco, int qtd) => {
       'quantidade_estoque': qtd,
     };
 
-Map<String, Object> _orc(int id, String status, double total, int clienteId) => {
+Map<String, Object> _orc(int id, String status, double total, int clienteId) =>
+    {
       'id': id,
       'dataCriacao': '2026-11-18',
       'status': status,
@@ -85,9 +85,12 @@ void main() {
   late OrcamentoViewModel orcamentos;
 
   setUp(() async {
-    itens = ItemViewModel(cache: MemoriaCacheLocal(), service: ItemService(api: api));
-    clientes = ClienteViewModel(cache: MemoriaCacheLocal(), service: ClienteService(api: api));
-    orcamentos = OrcamentoViewModel(cache: MemoriaCacheLocal(), service: OrcamentoService(api: api));
+    itens = ItemViewModel(
+        cache: MemoriaCacheLocal(), service: ItemService(api: api));
+    clientes = ClienteViewModel(
+        cache: MemoriaCacheLocal(), service: ClienteService(api: api));
+    orcamentos = OrcamentoViewModel(
+        cache: MemoriaCacheLocal(), service: OrcamentoService(api: api));
     await Future.wait(
         [itens.carregar(), clientes.carregar(), orcamentos.carregar()]);
   });
@@ -98,12 +101,11 @@ void main() {
 
     expect(painel.totalItens, 3);
     expect(painel.unidadesEmEstoque, 12);
-    expect(painel.valorEstoque, 1040); // 100*10 + 20*2 + 0.5*0
+    expect(painel.valorEstoque, 1040);
     expect(painel.orcamentosEmAberto, 2);
     expect(painel.valorEmAberto, 450);
     expect(painel.valorAprovado, 500);
     expect(painel.totalClientes, 1);
-    // Menor estoque primeiro.
     expect(painel.itensEstoqueBaixo.map((i) => i.nome), ['Parafuso', 'Cola']);
     expect(painel.orcamentosRecentes.first.id, 3);
   });

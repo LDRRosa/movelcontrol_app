@@ -8,7 +8,6 @@ import '../services/fornecedor_service.dart';
 import 'cliente_viewmodel.dart' show OrdemNome;
 import 'lista_offline_mixin.dart';
 
-/// Estado e comandos da aba de Fornecedores.
 class FornecedorViewModel extends ChangeNotifier with ListaOffline {
   final FornecedorService _service;
   final RepositorioComCache<Fornecedor> _repositorio;

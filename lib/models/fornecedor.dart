@@ -1,10 +1,9 @@
 import 'endereco.dart';
 
-/// Fornecedor (FornecedorRequestDTO/ResponseDTO).
 class Fornecedor {
   final int? id;
   final String nome;
-  final String cnpj; // somente dígitos (a coluna no banco tem 14 caracteres)
+  final String cnpj;
   final String telefone;
   final String email;
   final Endereco? endereco;
@@ -39,6 +38,5 @@ class Fornecedor {
         'endereco': endereco?.toJson(),
       };
 
-  /// Formato salvo no cache offline (inclui o id; lido por fromJson).
   Map<String, dynamic> toCacheJson() => {...toJson(), 'id': id};
 }

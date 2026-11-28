@@ -5,11 +5,6 @@ import '../services/api_client.dart';
 import '../services/cep_service.dart';
 import '../utils/formatadores.dart';
 
-/// Estado do bloco de endereço dos formulários de Cliente e Fornecedor:
-/// os campos e a busca automática do CEP no ViaCEP.
-///
-/// Quando o CEP fica completo (8 dígitos), consulta o ViaCEP e preenche rua
-/// e bairro — sem apagar o que o usuário já tiver digitado por conta própria.
 class EnderecoFormViewModel extends ChangeNotifier {
   final CepService _cepService;
 
@@ -38,7 +33,6 @@ class EnderecoFormViewModel extends ChangeNotifier {
 
   void preencher(Endereco? endereco) {
     if (endereco == null) return;
-    // Marca o CEP como já consultado para não buscar de novo ao abrir a edição.
     _ultimoCepConsultado = Formatadores.somenteDigitos(endereco.cep);
     cep.text = Formatadores.cep(endereco.cep);
     rua.text = endereco.rua;
@@ -73,7 +67,6 @@ class EnderecoFormViewModel extends ChangeNotifier {
         _cidadeUf = null;
       } else {
         _cidadeUf = '${resultado.cidade} - ${resultado.uf}';
-        // Só substitui campos vazios ou que foram preenchidos pelo ViaCEP.
         if (rua.text.trim().isEmpty || rua.text == _ruaAutomatica) {
           rua.text = resultado.rua;
           _ruaAutomatica = resultado.rua;

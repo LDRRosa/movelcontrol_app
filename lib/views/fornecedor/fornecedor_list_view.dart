@@ -9,11 +9,9 @@ import '../widgets/dialogos.dart';
 import '../widgets/lista_com_estado.dart';
 import '../../rotas.dart';
 
-/// Aba "Fornecedores".
 class FornecedorListView extends StatelessWidget {
   const FornecedorListView({super.key});
 
-  /// Fornecedor existente abre o detalhe (com pedidos); sem ele, o cadastro.
   void _abrir(BuildContext context, [Fornecedor? fornecedor]) {
     Navigator.pushNamed(
         context,
@@ -25,8 +23,7 @@ class FornecedorListView extends StatelessWidget {
   Future<void> _excluir(BuildContext context, Fornecedor fornecedor) async {
     if (!await confirmarExclusao(context, fornecedor.nome)) return;
     if (!context.mounted) return;
-    final erro =
-        await context.read<FornecedorViewModel>().excluir(fornecedor);
+    final erro = await context.read<FornecedorViewModel>().excluir(fornecedor);
     if (!context.mounted) return;
     mostrarMensagem(context, erro ?? 'Fornecedor excluído.',
         erro: erro != null);
@@ -69,23 +66,25 @@ class FornecedorListView extends StatelessWidget {
                   excluir: () => vm.excluir(f),
                 ),
                 child: Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                child: ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.local_shipping)),
-                  title: Text(f.nome),
-                  subtitle: Text(
-                    'CNPJ: ${Formatadores.cnpj(f.cnpj)}\n'
-                    '${f.telefone} • ${f.email}',
-                  ),
-                  isThreeLine: true,
-                  onTap: () => _abrir(context, f),
-                  trailing: IconButton(
-                    tooltip: 'Excluir',
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => _excluir(context, f),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  child: ListTile(
+                    leading:
+                        const CircleAvatar(child: Icon(Icons.local_shipping)),
+                    title: Text(f.nome),
+                    subtitle: Text(
+                      'CNPJ: ${Formatadores.cnpj(f.cnpj)}\n'
+                      '${f.telefone} • ${f.email}',
+                    ),
+                    isThreeLine: true,
+                    onTap: () => _abrir(context, f),
+                    trailing: IconButton(
+                      tooltip: 'Excluir',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () => _excluir(context, f),
+                    ),
                   ),
                 ),
-              ),
               );
             },
           );

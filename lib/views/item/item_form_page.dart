@@ -9,7 +9,6 @@ import '../../utils/validadores.dart';
 import '../../viewmodels/item_viewmodel.dart';
 import '../widgets/dialogos.dart';
 
-/// Formulário de cadastro (item == null) e edição de item.
 class ItemFormPage extends StatefulWidget {
   final Item? item;
 
@@ -70,7 +69,8 @@ class _ItemFormPageState extends State<ItemFormPage> {
       mostrarMensagem(context, erro, erro: true);
       return;
     }
-    mostrarMensagem(context, _editando ? 'Item atualizado.' : 'Item cadastrado.');
+    mostrarMensagem(
+        context, _editando ? 'Item atualizado.' : 'Item cadastrado.');
     Navigator.pop(context);
   }
 
@@ -130,7 +130,7 @@ class _ItemFormPageState extends State<ItemFormPage> {
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: [
-                      Mascaras.moeda, // digita-se pelos centavos: 1250 -> 12,50
+                      Mascaras.moeda,
                     ],
                     validator: Validadores.precoPositivo,
                   ),

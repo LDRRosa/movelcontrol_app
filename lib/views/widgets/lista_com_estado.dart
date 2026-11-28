@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Monta o corpo de uma aba de listagem a partir do estado do ViewModel:
-/// carregando, erro, lista vazia ou a lista em si (com busca e
-/// "puxar para atualizar").
 class ListaComEstado extends StatelessWidget {
   final bool carregando;
   final String? erro;
@@ -14,13 +11,10 @@ class ListaComEstado extends StatelessWidget {
   final Future<void> Function() onAtualizar;
   final IndexedWidgetBuilder itemBuilder;
 
-  /// Conteúdo opcional exibido entre a busca e a lista (ex.: filtros).
   final Widget? cabecalho;
 
-  /// Botão exibido ao lado da busca (ex.: menu de ordenação).
   final Widget? acaoBusca;
 
-  /// Aviso de modo offline (dados vindos do cache local).
   final String? avisoOffline;
 
   const ListaComEstado({
@@ -85,7 +79,6 @@ class ListaComEstado extends StatelessWidget {
           child: RefreshIndicator(
             onRefresh: onAtualizar,
             child: quantidade == 0
-                // ListView mesmo vazio para o "puxar para atualizar" funcionar.
                 ? ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     children: [
@@ -137,7 +130,6 @@ class _Mensagem extends StatelessWidget {
   }
 }
 
-/// Faixa avisando que os dados exibidos vieram do cache local (sem conexão).
 class AvisoOffline extends StatelessWidget {
   final String texto;
 
@@ -157,8 +149,8 @@ class AvisoOffline extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(texto,
-                  style: tema.textTheme.bodySmall?.copyWith(
-                      color: tema.colorScheme.onTertiaryContainer)),
+                  style: tema.textTheme.bodySmall
+                      ?.copyWith(color: tema.colorScheme.onTertiaryContainer)),
             ),
           ],
         ),
@@ -167,7 +159,6 @@ class AvisoOffline extends StatelessWidget {
   }
 }
 
-/// Botão de ordenação genérico (usado ao lado da busca nas listas).
 class MenuOrdenacao<T> extends StatelessWidget {
   final T selecionada;
   final List<T> opcoes;

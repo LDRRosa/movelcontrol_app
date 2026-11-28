@@ -6,7 +6,6 @@ import 'package:http/http.dart' as http;
 import '../utils/formatadores.dart';
 import 'api_client.dart';
 
-/// Endereço devolvido pelo ViaCEP.
 class EnderecoCep {
   final String rua;
   final String bairro;
@@ -28,13 +27,11 @@ class EnderecoCep {
       );
 }
 
-/// Consulta a API pública ViaCEP (https://viacep.com.br).
 class CepService {
   final http.Client _http;
 
   CepService({http.Client? httpClient}) : _http = httpClient ?? http.Client();
 
-  /// Retorna o endereço, ou null se o CEP não existir.
   Future<EnderecoCep?> buscar(String cep) async {
     final digitos = Formatadores.somenteDigitos(cep);
     if (digitos.length != 8) return null;
@@ -49,13 +46,12 @@ class CepService {
           'Preencha o endereço manualmente.');
     }
 
-    if (resposta.statusCode == 400) return null; // formato inválido
+    if (resposta.statusCode == 400) return null;
     if (resposta.statusCode != 200) {
       throw ApiException('Não foi possível consultar o CEP agora.');
     }
 
     final json = jsonDecode(utf8.decode(resposta.bodyBytes));
-    // Para CEP inexistente o ViaCEP responde 200 com {"erro": true}.
     if (json is! Map<String, dynamic> || json.containsKey('erro')) return null;
     return EnderecoCep.fromJson(json);
   }

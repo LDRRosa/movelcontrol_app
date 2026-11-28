@@ -11,8 +11,6 @@ import '../widgets/dialogos.dart';
 import '../widgets/nao_encontrado.dart';
 import 'status_orcamento_chip.dart';
 
-/// Rota /orcamentos/:id. Lê o orçamento do OrcamentoViewModel, então reflete
-/// na hora qualquer alteração feita na edição ou na troca de status.
 class OrcamentoDetalhePage extends StatefulWidget {
   final int orcamentoId;
 
@@ -23,7 +21,6 @@ class OrcamentoDetalhePage extends StatefulWidget {
 }
 
 class _OrcamentoDetalhePageState extends State<OrcamentoDetalhePage> {
-  /// Último valor exibido: evita piscar "não encontrado" logo após excluir.
   Orcamento? _ultimo;
 
   Future<void> _alterarStatus(Orcamento o, StatusOrcamento status) async {
@@ -76,7 +73,6 @@ class _OrcamentoDetalhePageState extends State<OrcamentoDetalhePage> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           if (vm.salvando) const LinearProgressIndicator(),
-          // ---------- Cabeçalho ----------
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -100,14 +96,13 @@ class _OrcamentoDetalhePageState extends State<OrcamentoDetalhePage> {
                         fontWeight: FontWeight.bold,
                         color: tema.colorScheme.primary),
                   ),
-                  Text('${o.itens.length} item(ns) • ${o.quantidadeDeItens} unidade(s)',
+                  Text(
+                      '${o.itens.length} item(ns) • ${o.quantidadeDeItens} unidade(s)',
                       style: tema.textTheme.bodySmall),
                 ],
               ),
             ),
           ),
-
-          // ---------- Cliente ----------
           const SecaoTitulo('Cliente'),
           Card(
             child: ListTile(
@@ -122,12 +117,11 @@ class _OrcamentoDetalhePageState extends State<OrcamentoDetalhePage> {
                   : 'Cliente #${o.clienteId}'),
               trailing: clienteExiste ? const Icon(Icons.chevron_right) : null,
               onTap: clienteExiste
-                  ? () => Navigator.pushNamed(context, Rotas.cliente(o.clienteId))
+                  ? () =>
+                      Navigator.pushNamed(context, Rotas.cliente(o.clienteId))
                   : null,
             ),
           ),
-
-          // ---------- Status ----------
           const SecaoTitulo('Alterar status'),
           Wrap(
             spacing: 8,
@@ -137,13 +131,10 @@ class _OrcamentoDetalhePageState extends State<OrcamentoDetalhePage> {
                 ChoiceChip(
                   label: Text(s.rotulo),
                   selected: o.status == s.valor,
-                  onSelected:
-                      vm.salvando ? null : (_) => _alterarStatus(o, s),
+                  onSelected: vm.salvando ? null : (_) => _alterarStatus(o, s),
                 ),
             ],
           ),
-
-          // ---------- Itens ----------
           const SecaoTitulo('Itens'),
           Card(
             child: Column(

@@ -5,8 +5,6 @@ import '../repositories/configuracoes_repository.dart';
 import '../services/api_client.dart';
 import '../services/cache_local_service.dart';
 
-/// Estado da tela de Configurações (padrão SettingsViewModel da Aula 13):
-/// tema, URL da API, estoque mínimo e dados salvos para uso offline.
 class ConfiguracoesViewModel extends ChangeNotifier {
   final ConfiguracoesRepository _repositorio;
   final CacheLocal _cache;
@@ -33,17 +31,13 @@ class ConfiguracoesViewModel extends ChangeNotifier {
   bool get testando => _testando;
   int get registrosEmCache => _registrosEmCache;
 
-  /// Chamado no main() antes do runApp, para que o tema e a URL já estejam
-  /// definidos quando a primeira tela carregar os dados.
   Future<void> carregar() async {
     try {
       _tema = await _repositorio.lerTema();
       _urlApi = await _repositorio.lerUrlApi();
       _estoqueMinimo =
           await _repositorio.lerEstoqueMinimo() ?? estoqueMinimoPadrao;
-    } catch (_) {
-      // Sem preferências salvas (ou plataforma sem suporte): usa os padrões.
-    }
+    } catch (_) {}
     ApiConfig.definirUrl(_urlApi);
     await atualizarInfoCache();
     notifyListeners();
@@ -51,7 +45,7 @@ class ConfiguracoesViewModel extends ChangeNotifier {
 
   Future<void> alterarTema(ThemeMode tema) async {
     _tema = tema;
-    notifyListeners(); // a troca de tema é imediata
+    notifyListeners();
     await _repositorio.salvarTema(tema);
   }
 
@@ -62,10 +56,9 @@ class ConfiguracoesViewModel extends ChangeNotifier {
     await _repositorio.salvarEstoqueMinimo(valor);
   }
 
-  /// Valida o formato da URL (para o TextFormField).
   static String? validarUrl(String? valor) {
     final texto = valor?.trim() ?? '';
-    if (texto.isEmpty) return null; // vazio = usar a URL padrão
+    if (texto.isEmpty) return null;
     final uri = Uri.tryParse(texto);
     if (uri == null ||
         !(uri.scheme == 'http' || uri.scheme == 'https') ||
@@ -75,7 +68,6 @@ class ConfiguracoesViewModel extends ChangeNotifier {
     return null;
   }
 
-  /// Faz uma requisição de teste. Retorna null se conectou, ou o erro.
   Future<String?> testarConexao(String url) async {
     _testando = true;
     notifyListeners();
@@ -92,7 +84,6 @@ class ConfiguracoesViewModel extends ChangeNotifier {
     }
   }
 
-  /// Salva a URL (vazia = voltar ao padrão) e passa a usá-la imediatamente.
   Future<void> salvarUrlApi(String? url) async {
     final texto = url?.trim() ?? '';
     _urlApi = texto.isEmpty ? null : texto;

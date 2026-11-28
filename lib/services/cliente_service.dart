@@ -1,7 +1,6 @@
 import '../models/cliente.dart';
 import 'api_client.dart';
 
-/// Encapsula os endpoints /pf (Pessoa Física) da API.
 class ClienteService {
   final ApiClient _api;
 
@@ -16,7 +15,6 @@ class ClienteService {
           .map((json) => Cliente.fromJson(json, id: extrairId(json)))
           .toList();
     } on ApiException catch (e) {
-      // A API responde 404 quando não existe nenhuma pessoa física.
       if (e.statusCode == 404) return [];
       rethrow;
     }
@@ -30,9 +28,6 @@ class ClienteService {
 
   Future<void> excluir(int id) => _api.delete('/pf/deletar/$id');
 
-  /// O PessoaFisicaResponseDTO não tem o campo "id", mas cada registro
-  /// listado traz um link para /pf/{id}. Aceita os dois formatos de links:
-  /// "links": [{"rel": ..., "href": ...}] e "_links": {"rel": {"href": ...}}.
   static int? extrairId(Map<String, dynamic> json) {
     if (json['id'] is num) return (json['id'] as num).toInt();
 

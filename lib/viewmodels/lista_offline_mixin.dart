@@ -3,13 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../repositories/repositorio_com_cache.dart';
 import '../utils/formatadores.dart';
 
-/// Comportamentos comuns aos ViewModels de listagem:
-///
-/// - **Modo offline**: guarda se a última carga veio do cache local e quando
-///   esse cache foi salvo, para a View exibir um aviso.
-/// - **Excluir com desfazer**: registros "ocultos" somem da lista na hora
-///   (o Dismissible exige isso) e podem voltar se o usuário tocar em Desfazer;
-///   só depois do prazo a exclusão é enviada à API.
 mixin ListaOffline on ChangeNotifier {
   bool _offline = false;
   DateTime? _atualizadoEm;
@@ -23,7 +16,6 @@ mixin ListaOffline on ChangeNotifier {
           '${Formatadores.dataHora(_atualizadoEm)}.'
       : null;
 
-  /// Chamado pelo ViewModel depois de cada carga.
   @protected
   void registrarOrigem(ResultadoLista<dynamic> resultado) {
     _offline = resultado.doCache;

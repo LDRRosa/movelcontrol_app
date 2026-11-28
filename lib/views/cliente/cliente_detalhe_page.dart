@@ -12,9 +12,6 @@ import '../widgets/detalhe_widgets.dart';
 import '../widgets/dialogos.dart';
 import '../widgets/nao_encontrado.dart';
 
-/// Rota /clientes/:id: dados do cliente e histórico de orçamentos.
-/// Combina dois ViewModels: ClienteViewModel (dados) e OrcamentoViewModel
-/// (histórico filtrado pelo id do cliente).
 class ClienteDetalhePage extends StatefulWidget {
   final int clienteId;
 
@@ -38,8 +35,8 @@ class _ClienteDetalhePageState extends State<ClienteDetalhePage> {
 
   @override
   Widget build(BuildContext context) {
-    final c =
-        context.watch<ClienteViewModel>().buscarPorId(widget.clienteId) ?? _ultimo;
+    final c = context.watch<ClienteViewModel>().buscarPorId(widget.clienteId) ??
+        _ultimo;
     if (c == null) return const NaoEncontradoPage();
     _ultimo = c;
 
@@ -72,15 +69,14 @@ class _ClienteDetalhePageState extends State<ClienteDetalhePage> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'fab_cliente_orcamento',
-        onPressed: () => Navigator.pushNamed(context, Rotas.orcamentoNovo,
-            arguments: c.id),
+        onPressed: () =>
+            Navigator.pushNamed(context, Rotas.orcamentoNovo, arguments: c.id),
         icon: const Icon(Icons.add),
         label: const Text('Novo orçamento'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
-          // ---------- Cabeçalho ----------
           Row(
             children: [
               CircleAvatar(
@@ -112,14 +108,14 @@ class _ClienteDetalhePageState extends State<ClienteDetalhePage> {
                   cor: Colors.green.shade700),
             ],
           ),
-
-          // ---------- Contato ----------
           const SecaoTitulo('Contato'),
           Card(
             child: Column(
               children: [
                 LinhaInfo(
-                    icone: Icons.email_outlined, rotulo: 'E-mail', valor: c.email),
+                    icone: Icons.email_outlined,
+                    rotulo: 'E-mail',
+                    valor: c.email),
                 LinhaInfo(
                     icone: Icons.phone_outlined,
                     rotulo: 'Telefone',
@@ -129,8 +125,6 @@ class _ClienteDetalhePageState extends State<ClienteDetalhePage> {
           ),
           const SecaoTitulo('Endereço'),
           CartaoEndereco(endereco: c.endereco),
-
-          // ---------- Histórico ----------
           const SecaoTitulo('Histórico de orçamentos'),
           if (historico.isEmpty)
             const Card(

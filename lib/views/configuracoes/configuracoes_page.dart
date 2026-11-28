@@ -9,8 +9,6 @@ import '../../viewmodels/orcamento_viewmodel.dart';
 import '../widgets/detalhe_widgets.dart';
 import '../widgets/dialogos.dart';
 
-/// Rota /configuracoes: tema, servidor da API, estoque mínimo e cache offline.
-/// Tudo é persistido com shared_preferences pelo ConfiguracoesViewModel.
 class ConfiguracoesPage extends StatefulWidget {
   const ConfiguracoesPage({super.key});
 
@@ -36,7 +34,6 @@ class _ConfiguracoesPageState extends State<ConfiguracoesPage> {
     super.dispose();
   }
 
-  /// Recarrega todas as listas (ex.: depois de trocar o servidor).
   Future<void> _recarregarTudo() => Future.wait([
         context.read<ItemViewModel>().carregar(),
         context.read<ClienteViewModel>().carregar(),
@@ -49,7 +46,8 @@ class _ConfiguracoesPageState extends State<ConfiguracoesPage> {
     final erro =
         await context.read<ConfiguracoesViewModel>().testarConexao(_url.text);
     if (!mounted) return;
-    mostrarMensagem(context, erro ?? 'Conexão bem-sucedida!', erro: erro != null);
+    mostrarMensagem(context, erro ?? 'Conexão bem-sucedida!',
+        erro: erro != null);
   }
 
   Future<void> _salvarUrl({bool restaurarPadrao = false}) async {
@@ -84,7 +82,6 @@ class _ConfiguracoesPageState extends State<ConfiguracoesPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: [
-          // ---------- Aparência ----------
           const SecaoTitulo('Aparência'),
           SegmentedButton<ThemeMode>(
             segments: const [
@@ -104,8 +101,6 @@ class _ConfiguracoesPageState extends State<ConfiguracoesPage> {
             selected: {config.tema},
             onSelectionChanged: (selecao) => config.alterarTema(selecao.first),
           ),
-
-          // ---------- Servidor ----------
           const SecaoTitulo('Servidor da API'),
           Form(
             key: _formKey,
@@ -150,8 +145,6 @@ class _ConfiguracoesPageState extends State<ConfiguracoesPage> {
               ),
             ],
           ),
-
-          // ---------- Estoque ----------
           const SecaoTitulo('Estoque'),
           Card(
             child: ListTile(
@@ -182,13 +175,12 @@ class _ConfiguracoesPageState extends State<ConfiguracoesPage> {
               ),
             ),
           ),
-
-          // ---------- Offline ----------
           const SecaoTitulo('Dados offline'),
           Card(
             child: ListTile(
               leading: const Icon(Icons.storage_outlined),
-              title: Text('${config.registrosEmCache} lista(s) salva(s) no aparelho'),
+              title: Text(
+                  '${config.registrosEmCache} lista(s) salva(s) no aparelho'),
               subtitle: const Text(
                   'As listas são guardadas em um banco SQLite local e '
                   'exibidas quando não há conexão com a API.'),

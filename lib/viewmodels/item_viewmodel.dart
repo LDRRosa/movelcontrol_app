@@ -17,7 +17,6 @@ enum OrdemItem {
   const OrdemItem(this.rotulo);
 }
 
-/// Estado e comandos da aba de Itens do estoque.
 class ItemViewModel extends ChangeNotifier with ListaOffline {
   final ItemService _service;
   final RepositorioComCache<Item> _repositorio;
@@ -48,7 +47,6 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
   bool get vazio => _itens.isEmpty;
   OrdemItem get ordem => _ordem;
 
-  /// Todos os itens visíveis, ignorando a busca (usado em orçamentos/painel).
   List<Item> get todos =>
       List.unmodifiable(_itens.where((i) => !estaOculto(i.id)));
 
@@ -59,10 +57,6 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
     return null;
   }
 
-  // ---------- Estoque baixo ----------
-
-  /// Quantidade abaixo da qual o item tem estoque baixo. A API não tem esse
-  /// campo: o valor vem das Configurações (shared_preferences).
   int _estoqueMinimo;
   int get estoqueMinimo => _estoqueMinimo;
 
@@ -77,9 +71,8 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
   bool estaComEstoqueBaixo(Item item) =>
       item.quantidadeEstoque < _estoqueMinimo;
 
-  /// Itens abaixo do mínimo, do menor estoque para o maior.
-  List<Item> get itensEstoqueBaixo => List.unmodifiable(
-      todos.where(estaComEstoqueBaixo).toList()
+  List<Item> get itensEstoqueBaixo =>
+      List.unmodifiable(todos.where(estaComEstoqueBaixo).toList()
         ..sort((a, b) => a.quantidadeEstoque.compareTo(b.quantidadeEstoque)));
 
   void mostrarSomenteEstoqueBaixo(bool valor) {
@@ -87,9 +80,6 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
     notifyListeners();
   }
 
-  // ---------- Lista exibida ----------
-
-  /// Lista para a View: somente leitura, filtrada e ordenada.
   List<Item> get itens {
     final termo = _filtro.toLowerCase();
     final filtrados = todos.where((i) {
@@ -105,8 +95,10 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
           a.nome.toLowerCase().compareTo(b.nome.toLowerCase()),
       OrdemItem.menorEstoque => (a, b) =>
           a.quantidadeEstoque.compareTo(b.quantidadeEstoque),
-      OrdemItem.maiorPreco => (a, b) => b.precoUnitario.compareTo(a.precoUnitario),
-      OrdemItem.menorPreco => (a, b) => a.precoUnitario.compareTo(b.precoUnitario),
+      OrdemItem.maiorPreco => (a, b) =>
+          b.precoUnitario.compareTo(a.precoUnitario),
+      OrdemItem.menorPreco => (a, b) =>
+          a.precoUnitario.compareTo(b.precoUnitario),
     });
     return List.unmodifiable(filtrados);
   }
@@ -120,8 +112,6 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
     _ordem = ordem;
     notifyListeners();
   }
-
-  // ---------- Comandos ----------
 
   Future<void> carregar() async {
     _carregando = true;
@@ -139,7 +129,6 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
     }
   }
 
-  /// Cria (id nulo) ou atualiza o item. Retorna a mensagem de erro, ou null.
   Future<String?> salvar(Item item) async {
     _salvando = true;
     notifyListeners();
@@ -162,12 +151,11 @@ class ItemViewModel extends ChangeNotifier with ListaOffline {
     }
   }
 
-  /// Exclui o item. Retorna a mensagem de erro, ou null.
   Future<String?> excluir(Item item) async {
     try {
       await _service.excluir(item.id!);
       _itens = _itens.where((i) => i.id != item.id).toList();
-      reexibir(item.id!); // limpa a marcação de oculto
+      reexibir(item.id!);
       notifyListeners();
       return null;
     } on ApiException catch (e) {

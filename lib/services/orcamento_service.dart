@@ -1,7 +1,6 @@
 import '../models/orcamento.dart';
 import 'api_client.dart';
 
-/// Encapsula os endpoints /orcamentos da API.
 class OrcamentoService {
   final ApiClient _api;
 

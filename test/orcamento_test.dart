@@ -12,7 +12,6 @@ import 'package:movelcontrol_app/services/orcamento_service.dart';
 import 'package:movelcontrol_app/viewmodels/orcamento_form_viewmodel.dart';
 import 'package:movelcontrol_app/viewmodels/orcamento_viewmodel.dart';
 
-/// Resposta real de GET /orcamentos capturada da API MovelControl.
 const _jsonApi = '''
 [{"id":1,"dataCriacao":"2026-11-18","status":"EM_ANDAMENTO","valorTotal":225.0,
   "cliente":{"id":2,"nome":"Ana","tipoPessoa":null},
@@ -98,7 +97,11 @@ void main() {
       expect(vm.validarCliente(), isNotNull);
       expect(vm.validarItens(), isNotNull);
       vm.selecionarCliente(const Cliente(
-          id: 2, nome: 'Ana', cpf: '52998224725', email: 'a@a.com', telefone: '1'));
+          id: 2,
+          nome: 'Ana',
+          cpf: '52998224725',
+          email: 'a@a.com',
+          telefone: '1'));
       vm.adicionarItem(_mdf);
       expect(vm.valido, isTrue);
       final o = vm.montarOrcamento();
@@ -120,10 +123,11 @@ void main() {
         httpClient: MockClient((_) async => http.Response.bytes(
             utf8.encode(_jsonApi), 200,
             headers: {'content-type': 'application/json'})));
-    final vm = OrcamentoViewModel(cache: MemoriaCacheLocal(), service: OrcamentoService(api: api));
+    final vm = OrcamentoViewModel(
+        cache: MemoriaCacheLocal(), service: OrcamentoService(api: api));
 
     await vm.carregar();
-    expect(vm.orcamentos.map((o) => o.id), [2, 1]); // mais recentes primeiro
+    expect(vm.orcamentos.map((o) => o.id), [2, 1]);
     expect(vm.totalFiltrado, 275);
 
     vm.filtrarStatus(StatusOrcamento.aprovado);

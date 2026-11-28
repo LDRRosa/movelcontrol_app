@@ -11,8 +11,6 @@ import '../widgets/detalhe_widgets.dart';
 import '../widgets/dialogos.dart';
 import '../widgets/nao_encontrado.dart';
 
-/// Rota /fornecedores/:id: dados do fornecedor e pedidos de compra feitos a
-/// ele. Os pedidos vêm do FornecedorDetalheViewModel, criado junto com a rota.
 class FornecedorDetalhePage extends StatefulWidget {
   final int fornecedorId;
 
@@ -37,8 +35,9 @@ class _FornecedorDetalhePageState extends State<FornecedorDetalhePage> {
 
   @override
   Widget build(BuildContext context) {
-    final f = context.watch<FornecedorViewModel>().buscarPorId(widget.fornecedorId) ??
-        _ultimo;
+    final f =
+        context.watch<FornecedorViewModel>().buscarPorId(widget.fornecedorId) ??
+            _ultimo;
     if (f == null) return const NaoEncontradoPage();
     _ultimo = f;
 
@@ -68,7 +67,6 @@ class _FornecedorDetalhePageState extends State<FornecedorDetalhePage> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            // ---------- Cabeçalho ----------
             Row(
               children: [
                 const CircleAvatar(
@@ -90,7 +88,8 @@ class _FornecedorDetalhePageState extends State<FornecedorDetalhePage> {
             Row(
               children: [
                 Indicador(
-                    valor: detalhe.carregando ? '…' : '${detalhe.pedidos.length}',
+                    valor:
+                        detalhe.carregando ? '…' : '${detalhe.pedidos.length}',
                     rotulo: 'pedidos'),
                 Indicador(
                     valor: detalhe.carregando
@@ -99,7 +98,6 @@ class _FornecedorDetalhePageState extends State<FornecedorDetalhePage> {
                     rotulo: 'unidades compradas'),
               ],
             ),
-
             const SecaoTitulo('Contato'),
             Card(
               child: Column(
@@ -117,8 +115,6 @@ class _FornecedorDetalhePageState extends State<FornecedorDetalhePage> {
             ),
             const SecaoTitulo('Endereço'),
             CartaoEndereco(endereco: f.endereco),
-
-            // ---------- Pedidos ----------
             const SecaoTitulo('Pedidos de compra'),
             if (detalhe.carregando)
               const Padding(

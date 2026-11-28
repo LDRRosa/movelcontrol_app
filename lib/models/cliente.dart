@@ -1,12 +1,9 @@
 import 'endereco.dart';
 
-/// Cliente pessoa física (PessoaFisicaRequestDTO/ResponseDTO, rota /pf).
 class Cliente {
-  /// A resposta da API não traz o id no corpo; ele é extraído dos links
-  /// HATEOAS pelo ClienteService. Pode ser nulo logo após um cadastro.
   final int? id;
   final String nome;
-  final String cpf; // somente dígitos
+  final String cpf;
   final String email;
   final String telefone;
   final Endereco? endereco;
@@ -42,6 +39,5 @@ class Cliente {
         'endereco': endereco?.toJson(),
       };
 
-  /// Formato salvo no cache offline (inclui o id; lido por fromJson).
   Map<String, dynamic> toCacheJson() => {...toJson(), 'id': id};
 }

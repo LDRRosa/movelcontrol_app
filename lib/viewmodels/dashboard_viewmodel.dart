@@ -4,12 +4,6 @@ import 'cliente_viewmodel.dart';
 import 'item_viewmodel.dart';
 import 'orcamento_viewmodel.dart';
 
-/// Indicadores do painel inicial.
-///
-/// Não busca nada na API: é recalculado a partir dos ViewModels de itens,
-/// clientes e orçamentos. Em main.dart ele é fornecido por um ProxyProvider3,
-/// que cria um novo DashboardViewModel sempre que um desses três notifica
-/// mudança, então o painel está sempre sincronizado com o resto do app.
 class DashboardViewModel {
   final int totalItens;
   final int unidadesEmEstoque;
@@ -24,7 +18,6 @@ class DashboardViewModel {
   final String? erro;
   final int estoqueMinimo;
 
-  /// Aviso quando algum dos dados exibidos veio do cache (sem conexão).
   final String? avisoOffline;
 
   const DashboardViewModel._({
@@ -54,19 +47,19 @@ class DashboardViewModel {
     final emAberto = listaOrc
         .where((o) => o.status == StatusOrcamento.emAndamento.valor)
         .toList();
-    final aprovados = listaOrc
-        .where((o) => o.status == StatusOrcamento.aprovado.valor);
+    final aprovados =
+        listaOrc.where((o) => o.status == StatusOrcamento.aprovado.valor);
 
     final recentes = [...listaOrc]
       ..sort((a, b) => (b.id ?? 0).compareTo(a.id ?? 0));
 
     return DashboardViewModel._(
       estoqueMinimo: itens.estoqueMinimo,
-      avisoOffline:
-          itens.avisoOffline ?? orcamentos.avisoOffline ?? clientes.avisoOffline,
+      avisoOffline: itens.avisoOffline ??
+          orcamentos.avisoOffline ??
+          clientes.avisoOffline,
       totalItens: listaItens.length,
-      unidadesEmEstoque:
-          listaItens.fold(0, (s, i) => s + i.quantidadeEstoque),
+      unidadesEmEstoque: listaItens.fold(0, (s, i) => s + i.quantidadeEstoque),
       valorEstoque: listaItens.fold(
           0, (s, i) => s + i.precoUnitario * i.quantidadeEstoque),
       itensEstoqueBaixo: itens.itensEstoqueBaixo,
@@ -75,7 +68,8 @@ class DashboardViewModel {
       valorEmAberto: emAberto.fold(0, (s, o) => s + o.valorTotal),
       valorAprovado: aprovados.fold(0, (s, o) => s + o.valorTotal),
       orcamentosRecentes: recentes.take(5).toList(),
-      carregando: itens.carregando || clientes.carregando || orcamentos.carregando,
+      carregando:
+          itens.carregando || clientes.carregando || orcamentos.carregando,
       erro: itens.erro ?? clientes.erro ?? orcamentos.erro,
     );
   }

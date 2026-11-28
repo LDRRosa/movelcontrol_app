@@ -5,15 +5,6 @@ import '../models/item.dart';
 import '../models/orcamento.dart';
 import '../repositories/configuracoes_repository.dart';
 
-/// Estado do orçamento que está sendo montado no formulário.
-///
-/// Fica separado do OrcamentoViewModel porque representa um rascunho local:
-/// é criado quando a tela abre (ChangeNotifierProvider na rota) e descartado
-/// ao sair. Só vira um Orcamento de verdade ao salvar.
-///
-/// Em orçamentos NOVOS, cada alteração também é gravada no
-/// RascunhoOrcamentoRepository (shared_preferences): se o app fechar no meio,
-/// o rascunho é restaurado na próxima vez que o formulário abrir.
 class OrcamentoFormViewModel extends ChangeNotifier {
   final int? id;
   final DateTime? _dataCriacao;
@@ -35,7 +26,6 @@ class OrcamentoFormViewModel extends ChangeNotifier {
         _status = StatusOrcamento.deValor(orcamento?.status ?? '') ??
             StatusOrcamento.emAndamento,
         _linhas = [...?orcamento?.itens],
-        // Só orçamentos novos usam rascunho.
         _rascunho = orcamento == null ? rascunho : null;
 
   bool get editando => id != null;
@@ -45,11 +35,9 @@ class OrcamentoFormViewModel extends ChangeNotifier {
   List<ItemOrcamento> get linhas => List.unmodifiable(_linhas);
   bool get vazio => _clienteId == null && _linhas.isEmpty;
 
-  /// Total recalculado a cada alteração (a API recalcula ao salvar).
   double get total => _linhas.fold(0, (soma, l) => soma + l.subtotal);
   int get quantidadeTotal => _linhas.fold(0, (soma, l) => soma + l.quantidade);
 
-  /// Notifica a View e grava o rascunho (se houver).
   void _alterou() {
     notifyListeners();
     _rascunho?.salvar(_paraRascunho());
@@ -66,7 +54,6 @@ class OrcamentoFormViewModel extends ChangeNotifier {
     _alterou();
   }
 
-  /// Adiciona o item; se ele já estiver no orçamento, soma 1 à quantidade.
   void adicionarItem(Item item) {
     final indice = _linhas.indexWhere((l) => l.itemId == item.id);
     if (indice >= 0) {
@@ -83,7 +70,6 @@ class OrcamentoFormViewModel extends ChangeNotifier {
     _alterou();
   }
 
-  /// Quantidade mínima é 1 (mesma regra do @Min(1) da API).
   void alterarQuantidade(int itemId, int quantidade) {
     if (quantidade < 1) return;
     final indice = _linhas.indexWhere((l) => l.itemId == itemId);
@@ -114,8 +100,6 @@ class OrcamentoFormViewModel extends ChangeNotifier {
         itens: List.of(_linhas),
       );
 
-  // ---------- Rascunho ----------
-
   Map<String, dynamic> _paraRascunho() => {
         'clienteId': _clienteId,
         'clienteNome': _clienteNome,
@@ -131,9 +115,6 @@ class OrcamentoFormViewModel extends ChangeNotifier {
         ],
       };
 
-  /// Restaura o rascunho salvo, se existir e se o formulário ainda estiver
-  /// vazio (ex.: não foi aberto já com um cliente escolhido).
-  /// Retorna true se algo foi restaurado.
   Future<bool> restaurarRascunho() async {
     if (_rascunho == null || !vazio) return false;
     final dados = await _rascunho.ler();
@@ -162,7 +143,6 @@ class OrcamentoFormViewModel extends ChangeNotifier {
     return true;
   }
 
-  /// Apaga o rascunho salvo (depois de salvar, ou se o usuário descartar).
   Future<void> descartarRascunho({bool limparFormulario = false}) async {
     await _rascunho?.limpar();
     if (limparFormulario) {

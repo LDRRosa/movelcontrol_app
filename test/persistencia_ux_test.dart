@@ -29,7 +29,6 @@ const _mdf = Item(
     precoUnitario: 100,
     quantidadeEstoque: 3);
 
-/// Deixa terminar gravações assíncronas disparadas sem await.
 Future<void> _esperar() async {
   for (var i = 0; i < 5; i++) {
     await Future<void>.delayed(Duration.zero);
@@ -59,8 +58,8 @@ void main() {
       final online = await repo.carregar(() async => [_mdf]);
       expect(online.doCache, isFalse);
 
-      final offline = await repo.carregar(
-          () async => throw ApiException('Sem conexão')); // sem statusCode
+      final offline =
+          await repo.carregar(() async => throw ApiException('Sem conexão'));
       expect(offline.doCache, isTrue);
       expect(offline.dados.single.nome, 'MDF');
       expect(offline.dados.single.quantidadeEstoque, 3);
@@ -72,8 +71,8 @@ void main() {
       await repo.carregar(() async => [_mdf]);
 
       expect(
-        () => repo.carregar(
-            () async => throw ApiException('Erro', statusCode: 500)),
+        () => repo
+            .carregar(() async => throw ApiException('Erro', statusCode: 500)),
         throwsA(isA<ApiException>()),
       );
     });
@@ -92,8 +91,8 @@ void main() {
           return http.Response(jsonEncode([_mdf.toJson()]), 200);
         }),
       );
-      final vm =
-          ItemViewModel(cache: MemoriaCacheLocal(), service: ItemService(api: api));
+      final vm = ItemViewModel(
+          cache: MemoriaCacheLocal(), service: ItemService(api: api));
 
       await vm.carregar();
       expect(vm.offline, isFalse);
@@ -108,8 +107,7 @@ void main() {
   });
 
   group('Configurações (shared_preferences)', () {
-    test('valores padrão e persistência do tema e do estoque mínimo',
-        () async {
+    test('valores padrão e persistência do tema e do estoque mínimo', () async {
       final vm = ConfiguracoesViewModel(cache: MemoriaCacheLocal());
       await vm.carregar();
       expect(vm.tema, ThemeMode.system);
@@ -151,7 +149,6 @@ void main() {
       form.alterarStatus(StatusOrcamento.aprovado);
       await _esperar();
 
-      // "App fechado e aberto de novo": novo ViewModel, mesmo armazenamento.
       final reaberto = OrcamentoFormViewModel(rascunho: repo);
       expect(await reaberto.restaurarRascunho(), isTrue);
       expect(reaberto.linhas.single.quantidade, 4);
@@ -173,7 +170,11 @@ void main() {
       });
       final edicao = OrcamentoFormViewModel(
         orcamento: const Orcamento(
-            id: 5, status: 'EM_ANDAMENTO', clienteId: 1, clienteNome: 'A', itens: []),
+            id: 5,
+            status: 'EM_ANDAMENTO',
+            clienteId: 1,
+            clienteNome: 'A',
+            itens: []),
         rascunho: repo,
       );
       expect(await edicao.restaurarRascunho(), isFalse);
@@ -234,8 +235,9 @@ void main() {
     });
 
     test('preenche rua e bairro sem apagar o que o usuário digitou', () async {
-      final vm = EnderecoFormViewModel(cepService: CepService(httpClient: viaCep));
-      vm.bairro.text = 'Centro'; // digitado pelo usuário
+      final vm =
+          EnderecoFormViewModel(cepService: CepService(httpClient: viaCep));
+      vm.bairro.text = 'Centro';
       vm.cep.text = '75790-000';
       await _esperar();
 

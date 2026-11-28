@@ -8,7 +8,6 @@ import '../../viewmodels/item_viewmodel.dart';
 import '../widgets/dialogos.dart';
 import '../widgets/lista_com_estado.dart';
 
-/// Aba "Itens": lista o estoque, destaca o estoque baixo e dispara o CRUD.
 class ItemListView extends StatelessWidget {
   const ItemListView({super.key});
 
@@ -71,7 +70,6 @@ class ItemListView extends StatelessWidget {
             itemBuilder: (context, index) {
               final item = itens[index];
               final baixo = vm.estaComEstoqueBaixo(item);
-              // Arrastar para a esquerda exclui, com opção de desfazer.
               return Dismissible(
                 key: ValueKey('item-${item.id}'),
                 direction: DismissDirection.endToStart,
@@ -84,51 +82,51 @@ class ItemListView extends StatelessWidget {
                   excluir: () => vm.excluir(item),
                 ),
                 child: Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                // Alerta visual: fundo e borda avermelhados quando o estoque
-                // está abaixo do mínimo.
-                color: baixo ? tema.colorScheme.errorContainer : null,
-                shape: baixo
-                    ? RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: tema.colorScheme.error),
-                      )
-                    : null,
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: baixo ? tema.colorScheme.error : null,
-                    foregroundColor: baixo ? tema.colorScheme.onError : null,
-                    child: baixo
-                        ? const Icon(Icons.warning_amber_rounded)
-                        : Text(_sigla(item.unidadeMedida)),
-                  ),
-                  title: Text(item.nome),
-                  subtitle: Text.rich(
-                    TextSpan(children: [
-                      TextSpan(text: '${item.descricao}\n'),
-                      TextSpan(
-                          text: '${Formatadores.moeda(item.precoUnitario)} • '),
-                      TextSpan(
-                        text: baixo
-                            ? 'Estoque baixo: ${item.quantidadeEstoque} ${item.unidadeMedida}'
-                            : 'Estoque: ${item.quantidadeEstoque} ${item.unidadeMedida}',
-                        style: baixo
-                            ? TextStyle(
-                                color: tema.colorScheme.error,
-                                fontWeight: FontWeight.bold)
-                            : null,
-                      ),
-                    ]),
-                  ),
-                  isThreeLine: true,
-                  onTap: () => _abrirFormulario(context, item),
-                  trailing: IconButton(
-                    tooltip: 'Excluir',
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => _excluir(context, item),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  color: baixo ? tema.colorScheme.errorContainer : null,
+                  shape: baixo
+                      ? RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(color: tema.colorScheme.error),
+                        )
+                      : null,
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: baixo ? tema.colorScheme.error : null,
+                      foregroundColor: baixo ? tema.colorScheme.onError : null,
+                      child: baixo
+                          ? const Icon(Icons.warning_amber_rounded)
+                          : Text(_sigla(item.unidadeMedida)),
+                    ),
+                    title: Text(item.nome),
+                    subtitle: Text.rich(
+                      TextSpan(children: [
+                        TextSpan(text: '${item.descricao}\n'),
+                        TextSpan(
+                            text:
+                                '${Formatadores.moeda(item.precoUnitario)} • '),
+                        TextSpan(
+                          text: baixo
+                              ? 'Estoque baixo: ${item.quantidadeEstoque} ${item.unidadeMedida}'
+                              : 'Estoque: ${item.quantidadeEstoque} ${item.unidadeMedida}',
+                          style: baixo
+                              ? TextStyle(
+                                  color: tema.colorScheme.error,
+                                  fontWeight: FontWeight.bold)
+                              : null,
+                        ),
+                      ]),
+                    ),
+                    isThreeLine: true,
+                    onTap: () => _abrirFormulario(context, item),
+                    trailing: IconButton(
+                      tooltip: 'Excluir',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () => _excluir(context, item),
+                    ),
                   ),
                 ),
-              ),
               );
             },
           );
